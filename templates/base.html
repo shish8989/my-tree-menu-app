@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тестовое древовидное меню</title>
+    <style>
+        /* ... (ваш CSS из предыдущего примера) ... */
+         ul {
+            list-style-type: none;
+            padding-left: 20px;
+            background-color: #f9f9f9;
+            padding: 10px;
+            margin: 5px 0;
+        }
+        li {
+            margin: 3px 0;
+        }
+        .active-menu-item > a {
+            font-weight: bold;
+            color: red;
+            text-decoration: underline;
+        }
+        .expanded-menu-item > ul {
+            display: block;
+        }
+        ul ul {
+            display: none;
+        }
+        .expanded-menu-item > ul,
+        .active-menu-item > ul {
+            display: block;
+        }
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        /* Дополнительный CSS для подвала */
+        footer {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #eee;
+            border-top: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Мой Тестовый Сайт</h1>
+        <nav>
+            <h2>Основное меню:</h2>
+            {% load menu_tags %} 
+            {% draw_menu 'main_menu' %}
+        </nav>
+        <nav>
+            <h2>Меню в подвале:</h2>
+            {% draw_menu 'footer_menu' %}
+        </nav>
+
+    </header>
+    <main>
+        {% block content %}
+            <p>Добро пожаловать на главную страницу!</p>
+        {% endblock %}
+    </main>
+    <footer>
+        <p>&copy; 2025 Мой сайт.</p>
+        <h3>Ссылки:</h3>
+        {% draw_menu 'footer_menu' %}
+    </footer>
+</body>
+</html>

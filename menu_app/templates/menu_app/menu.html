@@ -1,0 +1,14 @@
+{% load menu_tags %} <!-- Загружаем теги из нашего приложения (на всякий случай, если нужно будет рекурсивно) -->
+<ul>
+{% for node in menu_items %}
+    <li class="
+            {% if node.is_active %}active-menu-item{% endif %}
+            {% if node.is_expanded %}expanded-menu-item{% endif %}">
+        <a href="{{ node.url }}">{{ node.item.title }}</a>
+        {% if node.children %}
+            <!-- Рекурсивно вставляем шаблон для детей, если они есть и узел развернут -->
+            {% include 'menu_app/menu.html' with menu_items=node.children %}
+        {% endif %}
+    </li>
+{% endfor %}
+</ul>
